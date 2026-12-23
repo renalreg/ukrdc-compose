@@ -58,6 +58,14 @@ server {
       proxy_pass $upstream_nuxt;
     }
 
+    # Custom 404 page for paths outside /app and /api
+    error_page 404 /ukrdc-404.html;
+
+    location = /ukrdc-404.html {
+      root /usr/share/nginx/ukrdc-errors;
+      internal;
+    }
+
     location /api {
       proxy_set_header Host $host;
       proxy_set_header X-Real-IP $remote_addr;

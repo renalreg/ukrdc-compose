@@ -55,6 +55,7 @@ services:
     image: "nginx:latest"
     volumes:
       - ./templates:/etc/nginx/templates
+      - ./errors:/usr/share/nginx/ukrdc-errors:ro
     ports:
       - 9999:9999
     env_file: .env
